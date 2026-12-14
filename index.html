@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#030704">
+<meta name="description" content="Painel pessoal para monitorar habilidades do sobrevivencialista.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Painel de Habilidades — Sobrevivencialista</title>
+<style>
+:root{--green:#42f51e;--bg:#030704;--muted:#9ab394}
+*{box-sizing:border-box}
+body{margin:0;background:#020502;color:#f2fff0;font-family:Arial,Helvetica,sans-serif;padding:10px}
+.wrap{max-width:900px;margin:auto;border:2px solid var(--green);padding:12px;background:linear-gradient(180deg,#071107,#020502);box-shadow:0 0 22px #1f8d1640}
+header{text-align:center;border:1px solid var(--green);padding:17px 10px;margin-bottom:12px;background:radial-gradient(ellipse at 50% 0%,#24521c,#071007 68%)}
+.kicker{font-size:10px;letter-spacing:2px;color:#a6ff91}
+h1{margin:8px 0;color:var(--green);font-size:clamp(22px,6vw,36px);letter-spacing:1.5px}
+.subtitle{font-size:11px;color:#b6cbb0;letter-spacing:1.5px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}
+.stat{background:#050a05;border:1px solid #2d9d20;padding:11px}
+.stat small{display:block;color:var(--muted);font-size:10px;letter-spacing:1px}
+.stat strong{display:block;color:var(--green);font-size:clamp(23px,6vw,32px);margin-top:5px;overflow-wrap:anywhere}
+.controls{display:flex;gap:9px;align-items:end;flex-wrap:wrap;margin:12px 0}
+.field{flex:1;min-width:145px}
+label{display:block;color:#b9d3b2;font-size:10px;letter-spacing:1px;margin-bottom:6px}
+input{width:100%;background:#020602;color:white;border:1px solid #338e27;padding:11px;font-size:16px;outline:none;border-radius:2px}
+input:focus{border-color:var(--green);box-shadow:0 0 8px #42f51e55}
+button{cursor:pointer;border:1px solid var(--green);background:#10210d;color:#eaffdf;padding:10px 12px;font-weight:bold;letter-spacing:.3px;border-radius:2px}
+button:active{transform:translateY(1px)}
+button.minus{border-color:#c64b4b;background:#260d0d}
+button.plus{background:#12330c}
+button.small{padding:7px 9px;font-size:11px}
+.section-title{color:var(--green);font-size:13px;letter-spacing:1.3px;margin:17px 0 8px}
+.skill{border:1px solid #278d1b;background:#050a05;margin:8px 0;padding:10px}
+.skilltop{display:flex;align-items:center;gap:9px}
+.icon{font-size:24px;width:32px;text-align:center}
+.skillname{font-weight:800;letter-spacing:.3px;flex:1;overflow-wrap:anywhere;font-size:14px}
+.score{font-size:22px;color:var(--green);font-weight:800;font-variant-numeric:tabular-nums}
+.skillbottom{display:flex;align-items:center;gap:6px;justify-content:flex-end;margin-top:9px;flex-wrap:wrap}
+.skillbottom input{max-width:78px;padding:7px;font-size:14px}
+.addrow{display:flex;gap:8px;flex-wrap:wrap}
+.addrow input{flex:1;min-width:160px}
+.note{color:#8fa88a;font-size:10px;line-height:1.5;margin-top:13px}
+footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#789373;font-size:9px;text-align:center;letter-spacing:1px}
+.danger{border-color:#9a3939;background:#210909}
+.status{font-size:10px;color:#8de77a;margin-top:8px;min-height:14px}
+#installBtn{display:none;width:100%;margin-top:10px;background:#1c3c12}
+@media(max-width:390px){body{padding:4px}.wrap{padding:8px}.skillbottom{justify-content:space-between}.skillbottom input{max-width:66px}.skillbottom button{padding:7px 8px;font-size:10px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="kicker">SISTEMA DE MONITORAMENTO • HUD TÁTICO</div>
+  <h1>PAINEL DE HABILIDADES</h1>
+  <div class="subtitle">STATUS DO SOBREVIVENCIALISTA</div>
+  <button id="installBtn">＋ INSTALAR NO CELULAR</button>
+</header>
+<div class="stats">
+  <div class="stat"><small>PONTOS TOTAIS</small><strong id="total">0</strong></div>
+  <div class="stat"><small>HABILIDADES</small><strong id="count">17</strong></div>
+</div>
+<div class="controls">
+  <div class="field"><label for="amount">QUANTIDADE PADRÃO PARA ADICIONAR / RETIRAR</label><input id="amount" type="number" min="1" step="1" value="1"></div>
+</div>
+<div class="section-title">▰ ATRIBUTOS INDIVIDUAIS</div>
+<div id="skills"></div>
+<div class="section-title">▰ ADICIONAR NOVA HABILIDADE</div>
+<div class="addrow">
+  <input id="newSkill" maxlength="50" placeholder="Ex.: PRIMEIROS SOCORROS">
+  <button id="addBtn" class="plus">＋ ADICIONAR</button>
+</div>
+<div class="status" id="status" aria-live="polite">SALVAMENTO AUTOMÁTICO ATIVADO.</div>
+<div class="note">Pontuação sem limite máximo. Você controla aumentos e reduções; o mínimo é zero. Os dados são salvos neste dispositivo. Para instalar, publique estes arquivos em um endereço HTTPS e abra-o no Chrome do Android. Depois use “Instalar app” ou “Adicionar à tela inicial”.</div>
+<footer>SURVIVAL STATUS SYSTEM • INSTALÁVEL • FUNCIONA OFFLINE APÓS A PRIMEIRA ABERTURA</footer>
+</div>
+<script>
+const KEY='survival_hud_skills_v1';
+const defaults=[
+['SAÚDE','✚'],['FÍSICO','💪'],['CONDICIONAMENTO','🏃'],['HIDRATAÇÃO','💧'],
+['ALIMENTAÇÃO SAUDÁVEL','🍎'],['FORÇA','🏋️'],['VELOCIDADE','👟'],['INTELIGÊNCIA','🧠'],
+['OBSERVAÇÃO','👁️'],['DIÁLOGO','💬'],['LUTA','✊'],['HABILIDADE ARMA BRANCA','⚔️'],
+['HABILIDADE ARMA DE FOGO','🎯'],['EQUIPAMENTOS','🎒'],['CONSTRUÇÃO','🏠'],['ELETRÔNICA','⚙️'],['MECÂNICA','🔧']
+].map(([name,icon])=>({name,icon,score:0}));
+let skills;
+try{const saved=JSON.parse(localStorage.getItem(KEY));skills=Array.isArray(saved)?saved:defaults;if(!Array.isArray(saved))localStorage.setItem(KEY,JSON.stringify(skills))}
+catch(e){skills=defaults}
+const fmt=n=>Number(n).toLocaleString('pt-BR');
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem(KEY,JSON.stringify(skills));$('status').textContent='✓ ALTERAÇÕES SALVAS AUTOMATICAMENTE.'}catch(e){$('status').textContent='Não foi possível salvar neste navegador.'}}
+function amount(){const n=Math.floor(Number($('amount').value));return Number.isFinite(n)&&n>0?n:1}
+function render(){
+ $('total').textContent=fmt(skills.reduce((sum,s)=>sum+Number(s.score||0),0));$('count').textContent=fmt(skills.length);$('skills').innerHTML='';
+ skills.forEach((s,i)=>{
+  const el=document.createElement('section');el.className='skill';
+  const top=document.createElement('div');top.className='skilltop';
+  const icon=document.createElement('span');icon.className='icon';icon.textContent=s.icon||'⭐';
+  const name=document.createElement('span');name.className='skillname';name.textContent=s.name;
+  const score=document.createElement('strong');score.className='score';score.textContent=fmt(s.score);
+  top.append(icon,name,score);
+  const bottom=document.createElement('div');bottom.className='skillbottom';
+  const minus=document.createElement('button');minus.className='minus';minus.textContent='− '+fmt(amount());minus.onclick=()=>change(i,-amount());
+  const plus=document.createElement('button');plus.className='plus';plus.textContent='＋ '+fmt(amount());plus.onclick=()=>change(i,amount());
+  const custom=document.createElement('input');custom.type='number';custom.min='1';custom.step='1';custom.placeholder='Valor';custom.setAttribute('aria-label','Quantidade personalizada para '+s.name);
+  const customMinus=document.createElement('button');customMinus.className='small minus';customMinus.textContent='− valor';customMinus.onclick=()=>{const n=Math.floor(Number(custom.value));if(n>0)change(i,-n)};
+  const customPlus=document.createElement('button');customPlus.className='small plus';customPlus.textContent='+ valor';customPlus.onclick=()=>{const n=Math.floor(Number(custom.value));if(n>0)change(i,n)};
+  const remove=document.createElement('button');remove.className='small danger';remove.textContent='EXCLUIR';remove.onclick=()=>{if(confirm('Excluir a habilidade '+s.name+'?')){skills.splice(i,1);save();render()}};
+  bottom.append(minus,plus,custom,customMinus,customPlus,remove);el.append(top,bottom);$('skills').append(el);
+ });
+}
+function change(i,delta){skills[i].score=Math.max(0,Number(skills[i].score||0)+delta);save();render()}
+$('amount').addEventListener('input',render);
+$('addBtn').onclick=()=>{const field=$('newSkill'),name=field.value.trim().toLocaleUpperCase('pt-BR');if(!name)return;if(skills.some(s=>s.name.toLocaleLowerCase('pt-BR')===name.toLocaleLowerCase('pt-BR'))){alert('Essa habilidade já existe.');return}skills.push({name,icon:'⭐',score:0});field.value='';save();render()};
+$('newSkill').addEventListener('keydown',e=>{if(e.key==='Enter')$('addBtn').click()});
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{$('status').textContent='Modo offline não pôde ser ativado neste navegador.'}))}
+let deferredPrompt;
+const installBtn=$('installBtn');
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block'});
+installBtn.addEventListener('click',async()=>{if(!deferredPrompt){alert('No Chrome do Android, abra o menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.');return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'});
+</script>
+</body>
+</html>

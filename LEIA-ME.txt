@@ -1,0 +1,20 @@
+PAINEL DE HABILIDADES — PWA ANDROID
+
+CONTEÚDO
+- index.html: aplicativo
+- manifest.json: configuração de instalação
+- service-worker.js: cache/offline
+- icon.svg: ícone
+
+COMO INSTALAR NO ANDROID
+1. Publique os quatro arquivos em um site com HTTPS (por exemplo, GitHub Pages).
+2. Abra o endereço do site no Google Chrome do Android.
+3. Aguarde carregar e escolha "Instalar app" se aparecer.
+   Se não aparecer: menu ⋮ > "Instalar app" ou "Adicionar à tela inicial".
+4. Abra pelo ícone instalado. Depois da primeira abertura, o app pode funcionar offline.
+
+IMPORTANTE
+- PWA exige HTTPS (ou localhost); abrir index.html diretamente como arquivo não permite instalar corretamente.
+- Os pontos são salvos no armazenamento local do navegador/dispositivo.
+- Não limpe os dados do site/navegador se quiser preservar a pontuação.
+- Os dados não sincronizam automaticamente entre aparelhos.
