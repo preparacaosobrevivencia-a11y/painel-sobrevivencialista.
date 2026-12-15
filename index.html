@@ -137,7 +137,9 @@ function openGuide(skill){
  ['Execute e registre','Faça a atividade escolhida com segurança.',['Divida a tarefa em etapas.','Anote o que conseguiu e as dificuldades.','Registre o próximo passo.']],
  ['Repita e melhore','Repita após revisar o primeiro resultado.',['Corrija um ponto por vez.','Compare as tentativas.','Marque somente após cumprir o objetivo.']]
  ],'Use fontes confiáveis e supervisão qualificada quando houver risco.'];
- const data=Array.isArray(guide)?{intro:guide[0],time:guide[1],level:guide[2],missions:guide[3],tip:guide[4]}:{intro:guide[0],time:guide[1],level:guide[2],missions:guide[3],tip:guide[4]};
+ const data=Array.isArray(guide[1])
+   ? {intro:guide[0],time:'20–30 MIN',level:'TREINAMENTO',missions:guide[1],tip:guide[2]}
+   : {intro:guide[0],time:guide[1],level:guide[2],missions:guide[3],tip:guide[4]};
  $('modalTitle').textContent=(skill.icon||'⭐')+' '+skill.name;
  $('modalIntro').textContent=data.intro;
  const done=completedMissions[key]||[];
