@@ -44,7 +44,7 @@ button.small{padding:7px 9px;font-size:11px}
 .note{color:#8fa88a;font-size:10px;line-height:1.5;margin-top:13px}
 footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#789373;font-size:9px;text-align:center;letter-spacing:1px}
 .danger{border-color:#9a3939;background:#210909}
-.skillname{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
+.skilltop{cursor:pointer}.skillname{cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:4px}
 .skillname:focus{outline:2px solid var(--green);outline-offset:4px}
 .modal-backdrop{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:14px;z-index:1000}
 .modal-backdrop.open{display:flex}
@@ -156,9 +156,9 @@ function render(){
   const el=document.createElement('section');el.className='skill';
   const top=document.createElement('div');top.className='skilltop';
   const icon=document.createElement('span');icon.className='icon';icon.textContent=s.icon||'⭐';
-  const name=document.createElement('span');name.className='skillname';name.textContent=s.name;name.tabIndex=0;name.setAttribute('role','button');name.setAttribute('aria-label','Ver como desenvolver '+s.name);name.title='Clique para ver o que fazer para desenvolver esta habilidade';name.onclick=()=>openGuide(s);name.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openGuide(s)}};
+  const name=document.createElement('span');name.className='skillname';name.textContent=s.name;name.tabIndex=0;name.setAttribute('role','button');name.setAttribute('aria-label','Ver como desenvolver '+s.name);name.title='Clique para ver o que fazer para desenvolver esta habilidade';name.onclick=null;name.onkeydown=null;
   const score=document.createElement('strong');score.className='score';score.textContent=fmt(s.score);
-  top.append(icon,name,score);
+  top.setAttribute('role','button');top.setAttribute('tabindex','0');top.setAttribute('aria-label','Abrir orientações da habilidade '+s.name);top.title='Clique para ver o que fazer para desenvolver esta habilidade';top.onclick=()=>openGuide(s);top.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&e.target===top){e.preventDefault();openGuide(s)}};top.append(icon,name,score);
   const bottom=document.createElement('div');bottom.className='skillbottom';
   const minus=document.createElement('button');minus.className='minus';minus.textContent='− '+fmt(amount());minus.onclick=()=>change(i,-amount());
   const plus=document.createElement('button');plus.className='plus';plus.textContent='＋ '+fmt(amount());plus.onclick=()=>change(i,amount());
