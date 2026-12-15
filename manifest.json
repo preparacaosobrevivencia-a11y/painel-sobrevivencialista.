@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Painel de Habilidades — Sobrevivencialista",
   "short_name": "Sobrevivencialista",
-  "description": "Painel pessoal para monitorar habilidades e pontuação.",
+  "description": "Painel pessoal com habilidades, diário, galeria, backup e treinamento físico para sobrevivencialistas.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -11,6 +11,11 @@
   "background_color": "#030704",
   "theme_color": "#030704",
   "icons": [
-    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
   ]
 }

@@ -88,6 +88,30 @@ footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#7893
 
 #installBtn{display:none;width:100%;margin-top:10px;background:#1c3c12}
 @media(max-width:390px){body{padding:4px}.wrap{padding:8px}.skillbottom{justify-content:space-between}.skillbottom input{max-width:66px}.skillbottom button{padding:7px 8px;font-size:10px}}
+
+.nav6{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:12px 0}
+.nav6 button{font-size:10px;min-height:58px;padding:8px 5px;line-height:1.35}
+.nav6 button.active{background:#24521c;box-shadow:inset 0 0 0 1px var(--green);color:#fff}
+.panel6{display:none;border:1px solid #286f1d;background:#050a05;padding:12px;margin:10px 0}
+.panel6.active{display:block}
+.panel6 h2{color:var(--green);font-size:17px;margin:0 0 10px}
+.panel6 h3{color:var(--green);font-size:13px;margin:15px 0 8px}
+.panel6 p,.panel6 li{font-size:13px;line-height:1.55;color:#d4e5cf}
+.panel6 textarea,.panel6 select{width:100%;background:#020602;color:white;border:1px solid #338e27;padding:10px;font:14px Arial;min-height:42px}
+.panel6 textarea{min-height:90px;resize:vertical}
+.panel6 input[type=date],.panel6 input[type=text]{width:100%;background:#020602;color:white;border:1px solid #338e27;padding:10px;font-size:14px}
+.panel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px}
+.panel-card{border:1px solid #286f1d;background:#071007;padding:10px;margin:7px 0}
+.panel-card strong{color:var(--green)}
+.meter{height:8px;background:#172416;border:1px solid #286f1d;margin:7px 0}.meter>span{display:block;height:100%;background:var(--green)}
+.gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gallery-item{border:1px solid #286f1d;padding:6px;min-width:0}.gallery-item img{width:100%;height:130px;object-fit:cover;background:#020502}.gallery-item small{display:block;color:#a6ff91;margin-top:5px;overflow-wrap:anywhere}
+.training-step{border-left:3px solid var(--green);background:#0a1408;padding:10px;margin:8px 0;color:#e6f2e2;font-size:13px;line-height:1.5}
+.training-step label{display:flex;align-items:center;gap:8px;margin:8px 0 0}.training-step input{width:18px;height:18px;accent-color:var(--green)}
+.inline-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.inline-actions button{flex:1}
+.file-hidden{display:none}
+@media(max-width:390px){.nav6{grid-template-columns:repeat(2,1fr)}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 </style>
 </head>
 <body>
@@ -98,20 +122,58 @@ footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#7893
   <div class="subtitle">STATUS DO SOBREVIVENCIALISTA</div>
   <button id="installBtn">＋ INSTALAR NO CELULAR</button>
 </header>
-<div class="stats">
-  <div class="stat"><small>PONTOS TOTAIS</small><strong id="total">0</strong></div>
-  <div class="stat"><small>HABILIDADES</small><strong id="count">17</strong></div>
-</div>
-<div class="controls">
-  <div class="field"><label for="amount">QUANTIDADE PADRÃO PARA ADICIONAR / RETIRAR</label><input id="amount" type="number" min="1" step="1" value="1"></div>
-</div>
-<div class="section-title">▰ ATRIBUTOS INDIVIDUAIS</div>
-<div id="skills"></div>
-<div class="section-title">▰ ADICIONAR NOVA HABILIDADE</div>
-<div class="addrow">
-  <input id="newSkill" maxlength="50" placeholder="Ex.: PRIMEIROS SOCORROS">
-  <button id="addBtn" class="plus">＋ ADICIONAR</button>
-</div>
+<nav class="nav6" aria-label="Menu principal">
+ <button class="active" data-panel="dashboardPanel">▣<br>PAINEL</button>
+ <button data-panel="skillsPanel">◎<br>HABILIDADES</button>
+ <button data-panel="diaryPanel">▤<br>TREINAMENTOS</button>
+ <button data-panel="galleryPanel">▧<br>GALERIA</button>
+ <button data-panel="backupPanel">⇧<br>BACKUP</button>
+ <button data-panel="fitnessPanel">♥<br>TREINO FÍSICO</button>
+</nav>
+<section class="panel6 active" id="dashboardPanel">
+ <h2>▣ PAINEL OPERACIONAL</h2>
+ <div class="panel-grid">
+  <div class="panel-card"><small>PONTOS TOTAIS</small><br><strong id="dashPoints">0</strong></div>
+  <div class="panel-card"><small>REGISTROS</small><br><strong id="dashPosts">0</strong></div>
+  <div class="panel-card"><small>TREINOS REGISTRADOS</small><br><strong id="dashTrainings">0</strong></div>
+  <div class="panel-card"><small>NÍVEL ATUAL</small><br><strong id="dashLevel">RECRUTA</strong></div>
+ </div>
+ <h3>PROGRESSÃO</h3><div class="meter"><span id="levelMeter" style="width:0%"></span></div><p id="levelText">Registre técnicas e treinamentos para acompanhar sua evolução.</p>
+ <p class="note">O nível é um indicador pessoal de participação, não uma certificação de competência.</p>
+</section>
+<section class="panel6" id="skillsPanel">
+ <h2>◎ HABILIDADES</h2>
+ <div class="stats"><div class="stat"><small>PONTOS TOTAIS</small><strong id="total">0</strong></div><div class="stat"><small>HABILIDADES</small><strong id="count">17</strong></div></div>
+ <div class="controls"><div class="field"><label for="amount">QUANTIDADE PADRÃO PARA ADICIONAR / RETIRAR</label><input id="amount" type="number" min="1" step="1" value="1"></div></div>
+ <div class="section-title">▰ ATRIBUTOS INDIVIDUAIS</div><div id="skills"></div>
+ <div class="section-title">▰ ADICIONAR NOVA HABILIDADE</div><div class="addrow"><input id="newSkill" maxlength="50" placeholder="Ex.: PRIMEIROS SOCORROS"><button id="addBtn" class="plus">＋ ADICIONAR</button></div>
+</section>
+<section class="panel6" id="diaryPanel">
+ <h2>▤ DIÁRIO DE TREINAMENTOS</h2><p>Registre atividades realizadas, resultados, dificuldades e o que deseja melhorar.</p>
+ <form id="trainingLogForm" class="journal-form">
+  <label for="logDate">DATA</label><input id="logDate" type="date" required>
+  <label for="logSkill">HABILIDADE PRATICADA</label><select id="logSkill"></select>
+  <label for="logTitle">ATIVIDADE</label><input id="logTitle" type="text" maxlength="100" placeholder="Ex.: caminhada com mochila leve" required>
+  <label for="logNotes">RELATO</label><textarea id="logNotes" maxlength="3000" placeholder="O que fez, como foi, resultado e próximo passo..."></textarea>
+  <button class="plus" type="submit">＋ SALVAR TREINAMENTO</button>
+ </form><div id="trainingLogList"></div>
+</section>
+<section class="panel6" id="galleryPanel">
+ <h2>▧ GALERIA PESSOAL</h2><p>Fotos de todas as publicações, agrupadas por habilidade. Toque na habilidade para abrir seus registros.</p><div id="allGallery" class="gallery-grid"></div>
+</section>
+<section class="panel6" id="backupPanel">
+ <h2>⇧ BACKUP E RESTAURAÇÃO</h2><p>Exporte uma cópia dos seus dados para guardar em outro local. O backup inclui habilidades, fotos, pontuação, diário e progresso dos treinos.</p>
+ <div class="inline-actions"><button id="exportBtn" class="plus">⇩ EXPORTAR BACKUP</button><button id="importBtn">⇧ RESTAURAR BACKUP</button></div><input class="file-hidden" id="importFile" type="file" accept="application/json,.json">
+ <p class="note">A restauração substitui os dados atuais. Exporte um backup antes de importar outro arquivo. Guarde o arquivo em local seguro.</p>
+</section>
+<section class="panel6" id="fitnessPanel">
+ <h2>♥ TREINAMENTO FÍSICO PARA SOBREVIVENCIALISTAS</h2>
+ <div id="fitnessWorkout"></div>
+</section>
+<div class="stats" id="legacyStats" style="display:none"></div>
+<div class="controls" id="legacyControls" style="display:none"></div>
+<div class="section-title" id="legacySkillsTitle" style="display:none">▰ ATRIBUTOS INDIVIDUAIS</div><div id="legacySkills" style="display:none"></div>
+<div class="section-title" id="legacyAddTitle" style="display:none">▰ ADICIONAR NOVA HABILIDADE</div><div id="legacyAdd" style="display:none"></div>
 <div class="modal-backdrop" id="skillModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal" id="modal">
     <div class="modal-head"><h2 id="modalTitle">HABILIDADE</h2><button class="modal-close" id="closeModal" aria-label="Fechar">✕</button></div>
@@ -131,8 +193,8 @@ footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#7893
   </div>
 </div>
 <div class="status" id="status" aria-live="polite">SALVAMENTO AUTOMÁTICO ATIVADO.</div>
-<div class="note">Pontuação sem limite máximo. Você controla aumentos e reduções; o mínimo é zero. Os dados são salvos neste dispositivo. Para instalar, publique estes arquivos em um endereço HTTPS e abra-o no Chrome do Android. Depois use “Instalar app” ou “Adicionar à tela inicial”.</div>
-<footer>SURVIVAL STATUS SYSTEM • INSTALÁVEL • FUNCIONA OFFLINE APÓS A PRIMEIRA ABERTURA</footer>
+<div class="note">Os dados são salvos neste dispositivo. Exporte backups regularmente para não perder fotos e registros. Para instalar, publique estes arquivos em um endereço HTTPS e abra-o no Chrome do Android. Depois use “Instalar app” ou “Adicionar à tela inicial”.</div>
+<footer>SURVIVAL STATUS SYSTEM • 6 MÓDULOS • INSTALÁVEL • OFFLINE</footer>
 </div>
 <script>
 const KEY='survival_hud_skills_v1';
@@ -228,6 +290,35 @@ let deferredPrompt;
 const installBtn=$('installBtn');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;installBtn.style.display='block'});
 installBtn.addEventListener('click',async()=>{if(!deferredPrompt){alert('No Chrome do Android, abra o menu ⋮ e escolha “Instalar app” ou “Adicionar à tela inicial”.');return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;installBtn.style.display='none'});
+
+// MÓDULOS ADICIONAIS: diário, galeria, backup e treinamento físico.
+const EXTRA_KEY='survival_hud_extra_v2';
+let extra={logs:[],fitnessIndex:0,fitnessHistory:[],fitnessChecks:{}};
+try{const x=JSON.parse(localStorage.getItem(EXTRA_KEY));if(x&&typeof x==='object')extra={...extra,...x};}catch(e){}
+function saveExtra(){try{localStorage.setItem(EXTRA_KEY,JSON.stringify(extra));$('status').textContent='✓ DADOS SALVOS NESTE DISPOSITIVO.';}catch(e){alert('Armazenamento insuficiente. Exporte um backup e libere espaço.');}}
+function switchPanel(id){document.querySelectorAll('.panel6').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav6 button').forEach(b=>b.classList.toggle('active',b.dataset.panel===id));if(id==='galleryPanel')renderGallery();if(id==='diaryPanel')renderLogs();if(id==='fitnessPanel')renderFitness();if(id==='dashboardPanel')renderDashboard();}
+document.querySelectorAll('.nav6 button').forEach(b=>b.addEventListener('click',()=>switchPanel(b.dataset.panel)));
+function allPosts(){return skills.flatMap(s=>(s.posts||[]).map((p,i)=>({skill:s.name,post:p,index:i})));}
+function levelInfo(){const totalPosts=allPosts().length,logs=extra.logs.length,score=skills.reduce((a,s)=>a+Number(s.score||0),0);const xp=score+totalPosts*10+logs*5+extra.fitnessHistory.length*15;const names=['RECRUTA','INICIANTE','APRENDIZ','OPERADOR','ESPECIALISTA','VETERANO','ELITE'];const level=Math.min(names.length-1,Math.floor(xp/100));return {xp,level,name:names[level],progress:level===names.length-1?100:xp%100};}
+function renderDashboard(){const li=levelInfo();$('dashPoints').textContent=fmt(skills.reduce((a,s)=>a+Number(s.score||0),0));$('dashPosts').textContent=allPosts().length;$('dashTrainings').textContent=extra.logs.length+extra.fitnessHistory.length;$('dashLevel').textContent=li.name;$('levelMeter').style.width=li.progress+'%';$('levelText').textContent=`Experiência: ${li.xp} XP • ${li.progress}/100 XP para o próximo nível.`;}
+function renderLogs(){const select=$('logSkill');const current=select.value;select.innerHTML='';skills.forEach(s=>{const o=document.createElement('option');o.value=s.name;o.textContent=s.name;select.append(o)});if(skills.some(s=>s.name===current))select.value=current;const list=$('trainingLogList');list.innerHTML='';if(!extra.logs.length){list.innerHTML='<div class="empty-journal">Nenhum treinamento registrado ainda.</div>';return;}[...extra.logs].reverse().forEach((log,rev)=>{const idx=extra.logs.length-1-rev,card=document.createElement('article');card.className='journal-entry';const h=document.createElement('div');h.className='journal-entry-head';h.textContent=`${log.date||''} • ${log.skill||''}`;const t=document.createElement('strong');t.textContent=log.title||'';const p=document.createElement('p');p.textContent=log.notes||'';const del=document.createElement('button');del.className='small danger';del.textContent='EXCLUIR';del.onclick=()=>{if(confirm('Excluir este treinamento?')){extra.logs.splice(idx,1);saveExtra();renderLogs();renderDashboard();}};card.append(h,t,p,del);list.append(card);});}
+$('trainingLogForm').addEventListener('submit',e=>{e.preventDefault();extra.logs.push({date:$('logDate').value,skill:$('logSkill').value,title:$('logTitle').value.trim(),notes:$('logNotes').value.trim()});saveExtra();$('logTitle').value='';$('logNotes').value='';renderLogs();renderDashboard();});
+$('logDate').value=new Date().toISOString().slice(0,10);
+function renderGallery(){const root=$('allGallery');root.innerHTML='';const posts=allPosts();if(!posts.length){root.innerHTML='<div class="empty-journal">Nenhuma foto publicada. Abra uma habilidade e adicione seus registros.</div>';return;}posts.forEach(({skill,post,index})=>{if(!post.photo)return;const card=document.createElement('div');card.className='gallery-item';const img=document.createElement('img');img.src=post.photo;img.alt='Registro de '+skill;const label=document.createElement('small');label.textContent=skill+' • REGISTRO '+(index+1);card.append(img,label);card.onclick=()=>{const si=skills.findIndex(s=>s.name===skill);if(si>=0){switchPanel('skillsPanel');openGuide(skills[si],si);}};root.append(card);});if(!root.children.length)root.innerHTML='<div class="empty-journal">Não há fotos nos registros.</div>';}
+$('exportBtn').onclick=()=>{const data={app:'Painel de Habilidades — Sobrevivencialista',version:2,exportedAt:new Date().toISOString(),skills,extra};const blob=new Blob([JSON.stringify(data)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='backup-sobrevivencialista-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);$('status').textContent='✓ BACKUP EXPORTADO.';};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.skills)||!data.extra||!confirm('Restaurar este backup? Os dados atuais serão substituídos.'))return;skills=data.skills;skills.forEach(s=>{if(!Array.isArray(s.posts))s.posts=[];});extra={...extra,...data.extra};save();saveExtra();render();renderDashboard();renderLogs();renderGallery();alert('Backup restaurado.');}catch(err){alert('Arquivo de backup inválido ou danificado.');}finally{e.target.value='';}});
+const workouts=[
+ {name:'BASE E MOBILIDADE',level:'INICIANTE',duration:'15–20 MIN',goal:'Preparar articulações e criar uma base confortável.',steps:['Caminhada leve no lugar — 3 minutos.','Mobilidade suave de ombros e quadris — 2 minutos.','Senta-e-levanta de uma cadeira firme — 2 séries de 6 repetições.','Flexão na parede — 2 séries de 6 repetições.','Respiração tranquila e alongamento leve — 3 minutos.']},
+ {name:'RESISTÊNCIA AERÓBICA',level:'INICIANTE',duration:'15–25 MIN',goal:'Desenvolver resistência em ritmo que permita conversar.',steps:['Aquecimento com caminhada lenta — 5 minutos.','Caminhada contínua em local plano — 8 a 15 minutos.','Reduza o ritmo — 3 a 5 minutos.','Registre duração e esforço percebido.']},
+ {name:'FORÇA FUNCIONAL',level:'INICIANTE',duration:'15–20 MIN',goal:'Treinar movimentos básicos sem carga elevada.',steps:['Aquecimento leve — 4 minutos.','Senta-e-levanta de cadeira — 2 séries de 6 a 8.','Flexão na parede — 2 séries de 6 a 8.','Elevação de panturrilhas com apoio — 2 séries de 8.','Desacelere e respire — 3 minutos.']},
+ {name:'EQUILÍBRIO E COORDENAÇÃO',level:'INICIANTE',duration:'10–15 MIN',goal:'Praticar controle corporal em ambiente livre de obstáculos.',steps:['Caminhe devagar em linha reta — 2 minutos.','Fique em pé com apoio próximo e transfira o peso — 2 séries de 30 segundos.','Marcha estacionária lenta — 2 séries de 30 segundos.','Passos laterais curtos — 3 idas e voltas.']},
+ {name:'CAMINHADA COM CARGA LEVE',level:'INICIANTE',duration:'10–15 MIN',goal:'Experimentar ajuste de mochila com carga muito leve.',steps:['Faça aquecimento caminhando sem mochila — 3 minutos.','Coloque mochila com carga leve (até 1–2 kg, ou sem carga).','Caminhe em terreno plano por 5 minutos.','Retire a mochila e confira desconfortos ou pontos de pressão.']},
+ {name:'RECUPERAÇÃO ATIVA',level:'LEVE',duration:'10–15 MIN',goal:'Recuperar com movimento suave e sem esforço intenso.',steps:['Caminhada confortável — 5 minutos.','Mobilidade suave de ombros, tornozelos e quadris — 4 minutos.','Respiração lenta e relaxamento — 2 minutos.','Registre como está se sentindo antes de avançar.']}
+];
+function renderFitness(){const root=$('fitnessWorkout');const i=Math.min(extra.fitnessIndex,workouts.length-1),w=workouts[i];const done=extra.fitnessChecks[i]||[];root.innerHTML='';const meta=document.createElement('div');meta.className='training-meta';[`${i+1} DE ${workouts.length}`,w.level,w.duration].forEach(v=>{const sp=document.createElement('span');sp.textContent=v;meta.append(sp)});root.append(meta);const title=document.createElement('h3');title.textContent='TREINO '+String(i+1).padStart(2,'0')+' — '+w.name;root.append(title);const desc=document.createElement('p');desc.textContent=w.goal;root.append(desc);const bar=document.createElement('div');bar.className='meter';const fill=document.createElement('span');fill.style.width=(done.filter(Boolean).length/w.steps.length*100)+'%';bar.append(fill);root.append(bar);w.steps.forEach((step,j)=>{const box=document.createElement('div');box.className='training-step';box.textContent=(j+1)+'. '+step;const label=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.checked=!!done[j];cb.addEventListener('change',()=>{const a=extra.fitnessChecks[i]||[];a[j]=cb.checked;extra.fitnessChecks[i]=a;saveExtra();renderFitness();});label.append(cb,document.createTextNode('Etapa concluída'));box.append(label);root.append(box)});const safety=document.createElement('p');safety.className='note';safety.textContent='Segurança: adapte o treino à sua condição atual, faça pausas, hidrate-se e escolha local seguro. Interrompa diante de dor, tontura, dor no peito ou falta de ar incomum. Se tiver limitações, condição de saúde, estiver retornando após pausa ou tiver dúvidas, procure orientação profissional antes de iniciar.';root.append(safety);const actions=document.createElement('div');actions.className='inline-actions';const confirmBtn=document.createElement('button');confirmBtn.className='plus';confirmBtn.textContent='✓ CONFIRMAR TREINO CONCLUÍDO';confirmBtn.disabled=done.filter(Boolean).length!==w.steps.length;confirmBtn.style.opacity=confirmBtn.disabled?'.45':'1';confirmBtn.onclick=()=>{if(done.filter(Boolean).length!==w.steps.length)return;if(!confirm('Você confirma que concluiu este treino e deseja avançar para o próximo?'))return;extra.fitnessHistory.push({name:w.name,date:new Date().toISOString()});extra.fitnessIndex=(i+1)%workouts.length;saveExtra();renderFitness();renderDashboard();};actions.append(confirmBtn);const reset=document.createElement('button');reset.textContent='REINICIAR ETAPAS';reset.onclick=()=>{if(confirm('Desmarcar as etapas deste treino?')){extra.fitnessChecks[i]=[];saveExtra();renderFitness();}};actions.append(reset);root.append(actions);if(extra.fitnessHistory.length){const h=document.createElement('h3');h.textContent='HISTÓRICO DE TREINOS CONCLUÍDOS';root.append(h);[...extra.fitnessHistory].reverse().slice(0,10).forEach(x=>{const p=document.createElement('p');p.textContent='✓ '+x.name+' — '+new Date(x.date).toLocaleDateString('pt-BR');root.append(p);});}}
+renderDashboard();renderLogs();
+
 </script>
 </body>
 </html>

@@ -1,0 +1,28 @@
+PAINEL DO SOBREVIVENCIALISTA — VERSÃO 2
+
+ARQUIVOS
+- index.html: aplicativo completo
+- manifest.json: configuração de instalação PWA
+- service-worker.js: cache e funcionamento offline
+- icon.svg: ícone do aplicativo
+
+ATUALIZAÇÃO NO GITHUB PAGES
+1. Faça backup dos dados pelo menu BACKUP > EXPORTAR BACKUP no aplicativo antigo.
+2. Substitua os quatro arquivos no repositório pelos arquivos desta versão, mantendo os nomes.
+3. O service worker foi atualizado para v4, para solicitar os arquivos novos.
+4. Abra o site novamente. Se o aplicativo instalado continuar exibindo a versão antiga, feche-o completamente e abra o endereço no Chrome para atualizar o cache.
+5. Para recuperar dados: abra BACKUP > RESTAURAR BACKUP e escolha o arquivo JSON exportado.
+
+OS SEIS MÓDULOS
+1. Painel: resumo, experiência e nível pessoal.
+2. Habilidades: pontuação e publicações próprias com foto e texto.
+3. Treinamentos: diário com data, habilidade e relato.
+4. Galeria: fotos dos registros por habilidade.
+5. Backup: exportação e restauração dos dados, incluindo fotos.
+6. Treino físico: sequência de seis treinos leves. Marque todas as etapas e confirme a conclusão para avançar ao próximo treino.
+
+IMPORTANTE
+- Os dados ficam no armazenamento local deste navegador/dispositivo. Não há sincronização automática entre aparelhos.
+- Exporte backups regularmente. Fotos incluídas no backup podem deixar o arquivo grande.
+- O treino físico é uma sugestão geral e leve. Adapte ao seu condicionamento, faça pausas e interrompa diante de sintomas incomuns. Procure orientação profissional se tiver limitações ou dúvidas.
+- A instalação PWA requer HTTPS, como GitHub Pages.
