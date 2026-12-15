@@ -1,20 +1,40 @@
-PAINEL DE HABILIDADES — PWA ANDROID
+PAINEL SOBREVIVENCIALISTA — VERSÃO 3
 
-CONTEÚDO
-- index.html: aplicativo
-- manifest.json: configuração de instalação
-- service-worker.js: cache/offline
-- icon.svg: ícone
+ARQUIVOS
+- index.html: aplicativo completo.
+- manifest.json: instalação PWA.
+- service-worker.js: cache offline atualizado (v4).
+- icon.svg: ícone do aplicativo.
 
-COMO INSTALAR NO ANDROID
-1. Publique os quatro arquivos em um site com HTTPS (por exemplo, GitHub Pages).
-2. Abra o endereço do site no Google Chrome do Android.
-3. Aguarde carregar e escolha "Instalar app" se aparecer.
-   Se não aparecer: menu ⋮ > "Instalar app" ou "Adicionar à tela inicial".
-4. Abra pelo ícone instalado. Depois da primeira abertura, o app pode funcionar offline.
+MÓDULOS
+1. Painel, pontuação, XP e níveis/patentes.
+2. Habilidades com registros numerados, foto e texto pessoal.
+3. Diário de treinamentos.
+4. Galeria pessoal.
+5. Backup e restauração JSON (inclui fotos e todos os módulos).
+6. Treinamento físico sequencial, com confirmação manual para avançar.
+7. Operações de preparação com etapas, notas e confirmação.
+8. Simulador educativo de emergências e revisão das decisões.
+9. Mapa de conhecimentos por habilidade.
+10. Inventário de equipamentos, quantidade, estado, validade e manutenção.
+11. Evolução física com histórico de sessões, duração, distância e esforço percebido.
+12. Relatório geral imprimível / salvar como PDF.
 
-IMPORTANTE
-- PWA exige HTTPS (ou localhost); abrir index.html diretamente como arquivo não permite instalar corretamente.
-- Os pontos são salvos no armazenamento local do navegador/dispositivo.
-- Não limpe os dados do site/navegador se quiser preservar a pontuação.
-- Os dados não sincronizam automaticamente entre aparelhos.
+INSTALAÇÃO / ATUALIZAÇÃO NO GITHUB PAGES
+1. Faça backup pelo menu BACKUP antes de substituir a versão anterior.
+2. Extraia todos os arquivos deste ZIP.
+3. Substitua no repositório os arquivos index.html, manifest.json, service-worker.js e icon.svg.
+4. Publique no GitHub Pages e abra o endereço HTTPS.
+5. Feche o app instalado e abra novamente. O service worker v4 renova o cache.
+6. Se a versão antiga continuar aparecendo, feche todas as abas do site e reabra após alguns instantes. Não limpe os dados do site antes de exportar o backup.
+
+DADOS E PRIVACIDADE
+- Os dados ficam no armazenamento local do navegador/dispositivo.
+- Não há sincronização em nuvem nem publicação pública.
+- O backup JSON contém os dados e imagens em formato codificado; guarde-o em local seguro.
+- A restauração substitui os dados atuais: exporte um backup antes.
+
+OBSERVAÇÕES
+- O XP e as patentes são indicadores lúdicos de progresso, não certificações.
+- O simulador é educativo e não substitui autoridades, treinamento profissional ou serviços de emergência.
+- O treino físico deve ser adaptado. Interrompa em caso de dor, tontura, dor no peito ou falta de ar incomum; procure orientação profissional se necessário.
