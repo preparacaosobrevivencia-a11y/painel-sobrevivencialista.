@@ -16,3 +16,11 @@ Os dados locais do aplicativo não são apagados por esta atualização. A image
 
 VISUAL V5: tema moderno sobrevivencialista/bushcraft, botões renovados e fundo com movimento ambiental lento.
 Mantenha grupo-survivors-br.webp junto dos demais arquivos para o fundo funcionar.
+
+VERSÃO 6 — MAPA DE CAMPO
+- A opção "Evolução Física" foi removida do menu e seu painel foi retirado.
+- Nova opção "Mapa": permite enviar capturas de tela e guardar vários mapas.
+- Os mapas são armazenados no IndexedDB deste navegador como arquivos originais, sem redimensionamento ou recompressão.
+- O visualizador oferece zoom de 25% a 400%, ajuste à tela e rolagem para navegar pela imagem ampliada.
+- Os mapas ficam salvos apenas neste dispositivo/navegador. Exporte ou guarde os arquivos originais separadamente como cópia de segurança.
+- Mantenha grupo-survivors-br.webp junto aos arquivos do aplicativo.

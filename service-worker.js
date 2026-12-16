@@ -1,4 +1,4 @@
-const CACHE = "sobrevivencialista-pwa-v5";
+const CACHE = "sobrevivencialista-pwa-v6";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon.svg", "./grupo-survivors-br.webp"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)));
