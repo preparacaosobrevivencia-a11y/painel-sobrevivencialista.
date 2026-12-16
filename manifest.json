@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Painel Sobrevivencialista — Sistema Operacional",
+  "name": "Painel de Habilidades — Sobrevivencialista",
   "short_name": "Sobrevivencialista",
-  "description": "Painel pessoal de habilidades, operações, preparação, inventário e evolução.",
+  "description": "Painel pessoal para monitorar habilidades e pontuação.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
@@ -10,5 +10,7 @@
   "orientation": "portrait",
   "background_color": "#030704",
   "theme_color": "#030704",
-  "icons": [{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
+  "icons": [
+    {"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
 }

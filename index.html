@@ -11,9 +11,9 @@
 <style>
 :root{--green:#42f51e;--bg:#030704;--muted:#9ab394}
 *{box-sizing:border-box}
-body{margin:0;background:#020502;color:#f2fff0;font-family:Arial,Helvetica,sans-serif;padding:10px}
-.wrap{max-width:900px;margin:auto;border:2px solid var(--green);padding:12px;background:linear-gradient(180deg,#071107,#020502);box-shadow:0 0 22px #1f8d1640}
-header{text-align:center;border:1px solid var(--green);padding:17px 10px;margin-bottom:12px;background:radial-gradient(ellipse at 50% 0%,#24521c,#071007 68%)}
+body{margin:0;background:#020502 url("./grupo-survivors-br.webp") center center / cover fixed no-repeat;color:#f2fff0;font-family:Arial,Helvetica,sans-serif;padding:10px}
+.wrap{max-width:900px;margin:auto;border:2px solid var(--green);padding:12px;background:rgba(2,5,2,.78);backdrop-filter:blur(2px);box-shadow:0 0 22px #000a}
+header{text-align:center;border:1px solid var(--green);padding:17px 10px;margin-bottom:12px;background:rgba(0,0,0,.72)}
 .kicker{font-size:10px;letter-spacing:2px;color:#a6ff91}
 h1{margin:8px 0;color:var(--green);font-size:clamp(22px,6vw,36px);letter-spacing:1.5px}
 .subtitle{font-size:11px;color:#b6cbb0;letter-spacing:1.5px}
@@ -125,7 +125,7 @@ footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#7893
 .status-warn{color:#ffd17a}.status-good{color:#a6ff91}
 .module-card img{display:block;max-width:100%;max-height:220px;object-fit:contain;margin:8px 0;border:1px solid #286f1d}
 .barrow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:11px;color:#cde6c5}.barrow span:first-child{width:90px}.bartrack{flex:1;height:9px;background:#172416;border:1px solid #286f1d}.barfill{height:100%;background:var(--green)}
-@media print{body{background:white;color:black}.wrap{border:0;box-shadow:none;background:white;color:black}.nav6,button,.status,.note{display:none!important}.panel6{display:block!important;background:white;color:black;border:1px solid #777;break-inside:avoid}.panel6 h2,.panel6 h3,.module-card h3{color:#111}.panel6 p,.panel6 li,.module-card p{color:#222}.module-card{background:white;border:1px solid #aaa}}
+@media print{body{background:white url(none) no-repeat;color:black}.wrap{border:0;box-shadow:none;background:white;color:black}.nav6,button,.status,.note{display:none!important}.panel6{display:block!important;background:white;color:black;border:1px solid #777;break-inside:avoid}.panel6 h2,.panel6 h3,.module-card h3{color:#111}.panel6 p,.panel6 li,.module-card p{color:#222}.module-card{background:white;border:1px solid #aaa}}
 
 </style>
 </head>

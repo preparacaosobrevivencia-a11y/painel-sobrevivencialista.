@@ -1,40 +1,15 @@
-PAINEL SOBREVIVENCIALISTA — VERSÃO 3
+PAINEL SOBREVIVENCIALISTA — FUNDO GRUPO SURVIVORS BR
 
 ARQUIVOS
-- index.html: aplicativo completo.
-- manifest.json: instalação PWA.
-- service-worker.js: cache offline atualizado (v4).
-- icon.svg: ícone do aplicativo.
+- index.html: aplicativo atualizado com a imagem como fundo.
+- grupo-survivors-br.webp: imagem de fundo enviada.
+- service-worker.js: cache atualizado para a versão 4 e inclui a imagem para uso offline.
+- manifest.json: configuração do PWA.
 
-MÓDULOS
-1. Painel, pontuação, XP e níveis/patentes.
-2. Habilidades com registros numerados, foto e texto pessoal.
-3. Diário de treinamentos.
-4. Galeria pessoal.
-5. Backup e restauração JSON (inclui fotos e todos os módulos).
-6. Treinamento físico sequencial, com confirmação manual para avançar.
-7. Operações de preparação com etapas, notas e confirmação.
-8. Simulador educativo de emergências e revisão das decisões.
-9. Mapa de conhecimentos por habilidade.
-10. Inventário de equipamentos, quantidade, estado, validade e manutenção.
-11. Evolução física com histórico de sessões, duração, distância e esforço percebido.
-12. Relatório geral imprimível / salvar como PDF.
+INSTALAÇÃO NO GITHUB PAGES
+1. Faça backup dos dados do aplicativo antes de atualizar.
+2. Envie/substitua os arquivos desta pasta na mesma pasta do GitHub Pages.
+3. Mantenha também o arquivo icon.svg que já existe no seu repositório (não foi alterado).
+4. Aguarde a publicação e abra o aplicativo novamente. Se ainda aparecer a versão antiga, feche o app e abra novamente após alguns instantes.
 
-INSTALAÇÃO / ATUALIZAÇÃO NO GITHUB PAGES
-1. Faça backup pelo menu BACKUP antes de substituir a versão anterior.
-2. Extraia todos os arquivos deste ZIP.
-3. Substitua no repositório os arquivos index.html, manifest.json, service-worker.js e icon.svg.
-4. Publique no GitHub Pages e abra o endereço HTTPS.
-5. Feche o app instalado e abra novamente. O service worker v4 renova o cache.
-6. Se a versão antiga continuar aparecendo, feche todas as abas do site e reabra após alguns instantes. Não limpe os dados do site antes de exportar o backup.
-
-DADOS E PRIVACIDADE
-- Os dados ficam no armazenamento local do navegador/dispositivo.
-- Não há sincronização em nuvem nem publicação pública.
-- O backup JSON contém os dados e imagens em formato codificado; guarde-o em local seguro.
-- A restauração substitui os dados atuais: exporte um backup antes.
-
-OBSERVAÇÕES
-- O XP e as patentes são indicadores lúdicos de progresso, não certificações.
-- O simulador é educativo e não substitui autoridades, treinamento profissional ou serviços de emergência.
-- O treino físico deve ser adaptado. Interrompa em caso de dor, tontura, dor no peito ou falta de ar incomum; procure orientação profissional se necessário.
+Os dados locais do aplicativo não são apagados por esta atualização. A imagem fica no projeto e também é armazenada no cache para funcionar offline.
