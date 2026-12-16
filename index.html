@@ -127,6 +127,158 @@ footer{border-top:1px solid #286f1d;margin-top:16px;padding-top:10px;color:#7893
 .barrow{display:flex;align-items:center;gap:8px;margin:7px 0;font-size:11px;color:#cde6c5}.barrow span:first-child{width:90px}.bartrack{flex:1;height:9px;background:#172416;border:1px solid #286f1d}.barfill{height:100%;background:var(--green)}
 @media print{body{background:white url(none) no-repeat;color:black}.wrap{border:0;box-shadow:none;background:white;color:black}.nav6,button,.status,.note{display:none!important}.panel6{display:block!important;background:white;color:black;border:1px solid #777;break-inside:avoid}.panel6 h2,.panel6 h3,.module-card h3{color:#111}.panel6 p,.panel6 li,.module-card p{color:#222}.module-card{background:white;border:1px solid #aaa}}
 
+
+/* ===== IDENTIDADE VISUAL SOBREVIVENCIALISTA / BUSHCRAFT ===== */
+:root{
+  --green:#b8c58a;
+  --green-bright:#d2df9b;
+  --olive:#66734a;
+  --red:#a83d32;
+  --bg:#090c08;
+  --muted:#b4b9a2;
+  --line:rgba(190,204,145,.34);
+  --panel:rgba(13,17,12,.88);
+  --panel-soft:rgba(22,27,18,.86);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  position:relative;isolation:isolate;min-height:100vh;overflow-x:hidden;
+  margin:0;padding:12px;color:#edf0df;
+  background:#080b07;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  letter-spacing:.12px
+}
+/* Movimento ambiental extremamente lento na imagem de fundo */
+body::before{
+  content:"";position:fixed;z-index:-2;inset:-5%;
+  background:
+    linear-gradient(180deg,rgba(5,8,5,.67),rgba(5,8,5,.80)),
+    url("./grupo-survivors-br.webp") center 48% / cover no-repeat;
+  transform:scale(1.04);
+  animation:slow-wilderness-drift 100s ease-in-out infinite alternate;
+  will-change:transform
+}
+body::after{
+  content:"";position:fixed;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 38%,transparent 18%,rgba(0,0,0,.32) 100%);
+}
+@keyframes slow-wilderness-drift{
+  0%{transform:scale(1.04) translate3d(-.35%,.15%,0)}
+  100%{transform:scale(1.13) translate3d(.45%,-.3%,0)}
+}
+.wrap{
+  position:relative;max-width:960px;margin:0 auto;padding:clamp(12px,2.5vw,22px);
+  border:1px solid rgba(190,204,145,.45);border-radius:15px;
+  background:linear-gradient(155deg,rgba(11,15,10,.91),rgba(7,10,7,.86));
+  box-shadow:0 24px 80px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.055);
+  backdrop-filter:blur(9px)
+}
+header{
+  position:relative;overflow:hidden;text-align:center;
+  border:1px solid var(--line);border-radius:12px;
+  padding:clamp(20px,4vw,32px) 14px;margin-bottom:15px;
+  background:linear-gradient(135deg,rgba(54,65,37,.72),rgba(10,14,9,.88) 65%);
+  box-shadow:inset 0 0 35px rgba(0,0,0,.35)
+}
+header:before,header:after{content:"";position:absolute;height:2px;background:linear-gradient(90deg,transparent,var(--red),transparent);left:12%;right:12%;opacity:.8}
+header:before{top:0}header:after{bottom:0}
+.kicker,.subtitle{font-family:"Arial Narrow",system-ui,sans-serif;text-transform:uppercase;letter-spacing:2.4px}
+.kicker{font-size:10px;color:#d4d9b8}
+h1,.panel6 h2,.modal-head h2,.section-title,.panel6 h3,.modal h3{
+  font-family:"Arial Narrow","Roboto Condensed",Impact,system-ui,sans-serif;
+  text-transform:uppercase;letter-spacing:1.35px
+}
+h1{margin:10px 0;color:#d1dda0;font-size:clamp(25px,6vw,40px);text-shadow:0 3px 18px #000}
+.subtitle{font-size:10px;color:#c1c9a8}
+.stats{gap:10px}
+.stat,.panel-card,.module-card,.skill,.mission,.journal-entry,.gallery-item{
+  border:1px solid var(--line);border-radius:9px;
+  background:linear-gradient(145deg,rgba(29,36,23,.91),rgba(9,13,9,.93));
+  box-shadow:0 7px 20px rgba(0,0,0,.18)
+}
+.stat{padding:13px}
+.stat small,.panel-card small{color:#b8c09f;letter-spacing:1.15px;font-size:10px}
+.stat strong,.score{color:#d2df9b;text-shadow:0 0 16px rgba(190,210,130,.18)}
+label{color:#d0d5bb;font-weight:650;letter-spacing:.8px}
+input,select,textarea,.panel6 textarea,.panel6 select,.panel6 input[type=date],.panel6 input[type=text],.panel6 input[type=number],.journal-form textarea{
+  color:#f2f2e8;background:rgba(4,7,5,.88);
+  border:1px solid rgba(177,194,128,.42);border-radius:7px;
+  font:inherit;transition:border-color .2s,box-shadow .2s,background .2s
+}
+input,select,textarea{padding:11px}
+input:focus,select:focus,textarea:focus,.panel6 textarea:focus,.panel6 select:focus{
+  outline:none;border-color:#d0dc97;box-shadow:0 0 0 3px rgba(190,207,137,.13);background:#0a1009
+}
+button{
+  position:relative;overflow:hidden;cursor:pointer;
+  border:1px solid rgba(202,216,151,.58);border-radius:7px;
+  background:linear-gradient(180deg,#53613c,#303c27);color:#f4f3e8;
+  padding:10px 14px;font:750 11px/1.35 system-ui,sans-serif;
+  letter-spacing:.75px;text-transform:uppercase;
+  box-shadow:0 4px 12px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.12);
+  transition:transform .2s ease,filter .2s ease,border-color .2s ease,box-shadow .2s ease
+}
+button:hover{filter:brightness(1.18);border-color:#e0e8b4;transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.32),0 0 0 1px rgba(190,207,137,.08)}
+button:active{transform:translateY(0) scale(.985)}
+button:focus-visible{outline:2px solid #e1e8b6;outline-offset:3px}
+button.plus,#installBtn{background:linear-gradient(180deg,#687b46,#3b4b2d);border-color:#c1d18a}
+button.minus,.danger{background:linear-gradient(180deg,#793d32,#49251f);border-color:#c77b68}
+button.small{padding:8px 10px;font-size:10px}
+.section-title{color:#d0dc9a;font-size:13px}
+.skill{margin:9px 0;padding:12px;transition:transform .2s,border-color .2s}
+.skill:hover,.module-card:hover,.mission:hover{transform:translateY(-2px);border-color:rgba(205,220,151,.7)}
+.skillname{color:#f1f0e5;text-decoration-color:#9eaa77}
+.score{font-variant-numeric:tabular-nums}
+.note,footer{color:#aeb69a}
+footer{border-color:var(--line)}
+.modal-backdrop{background:rgba(0,0,0,.78);backdrop-filter:blur(7px)}
+.modal{border:1px solid #aebd7a;border-radius:13px;background:linear-gradient(150deg,#1a2115,#080c08);box-shadow:0 25px 80px #000c}
+.modal-head{border-color:var(--line)}
+.modal-head h2,.modal h3,.panel6 h2,.panel6 h3{color:#d1dc9c}
+.modal-tip{background:rgba(73,91,48,.25);border-left-color:#b5c77a;border-radius:0 7px 7px 0}
+.training-meta span,.tag{border:1px solid var(--line);border-radius:5px;background:rgba(20,27,17,.85);color:#d2d9b8}
+.mission.done{border-color:#a8bd70;background:rgba(47,65,31,.75)}
+.progress-line,.meter,.bartrack{background:rgba(0,0,0,.45);border-color:var(--line);border-radius:99px;overflow:hidden}
+.progress-fill,.meter>span,.barfill{background:linear-gradient(90deg,#657b43,#c0d18a);border-radius:99px}
+.status{color:#d2df9b}
+.journal,.panel6{border-color:var(--line)}
+.journal-form,.panel-grid .panel-card,.panel6,.module-card{background:rgba(10,14,9,.83);border-radius:9px}
+.panel6{padding:clamp(12px,2.5vw,18px)}
+.panel6.active{animation:panel-arrive .28s ease both}
+@keyframes panel-arrive{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.nav6{gap:8px}
+.nav6 button{
+  min-height:66px;border-color:rgba(185,199,135,.34);
+  background:linear-gradient(150deg,rgba(40,49,31,.96),rgba(13,18,12,.97));
+  color:#dce2c5;border-radius:9px;font-size:10px;letter-spacing:.85px
+}
+.nav6 button.active{
+  color:#fff;background:linear-gradient(150deg,#687b47,#34432b);
+  border-color:#d0df99;box-shadow:inset 0 0 0 1px rgba(225,235,180,.22),0 0 18px rgba(154,180,98,.13)
+}
+.panel-card{padding:12px}
+.panel-card strong{color:#d1df9c}
+.training-step{border-left:3px solid #a9bc76;border-radius:0 7px 7px 0;background:rgba(49,62,34,.38)}
+.empty-journal{border-color:var(--line);border-radius:7px;color:#c1c7ae}
+.gallery-item{padding:7px}.gallery-item img{border-radius:5px}
+.module-card img,.journal-entry img{border-radius:7px}
+#installBtn{display:none;width:100%;margin-top:12px}
+@media(max-width:560px){
+  body{padding:6px}
+  .wrap{padding:9px;border-radius:11px}
+  .nav6{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nav6 button{min-height:58px}
+  .skillbottom{justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  body::before{animation:none;transform:none}
+}
+@media print{
+  body::before,body::after{display:none}
+  body{background:white;color:black}
+}
+
 </style>
 </head>
 <body>

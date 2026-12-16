@@ -13,3 +13,6 @@ INSTALAÇÃO NO GITHUB PAGES
 4. Aguarde a publicação e abra o aplicativo novamente. Se ainda aparecer a versão antiga, feche o app e abra novamente após alguns instantes.
 
 Os dados locais do aplicativo não são apagados por esta atualização. A imagem fica no projeto e também é armazenada no cache para funcionar offline.
+
+VISUAL V5: tema moderno sobrevivencialista/bushcraft, botões renovados e fundo com movimento ambiental lento.
+Mantenha grupo-survivors-br.webp junto dos demais arquivos para o fundo funcionar.
